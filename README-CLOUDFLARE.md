@@ -1,4 +1,4 @@
-# راه‌اندازی X4G روی Cloudflare Workers
+# راه‌اندازی JJ روی Cloudflare Workers
 
 این نسخه در فایل **`workers.js`** برای Cloudflare Workers بازنویسی شده است و جای اجرای Railway/FastAPI را می‌گیرد.
 
@@ -21,7 +21,7 @@ wrangler login
 
 ```bash
 cd /path/to/repository
-wrangler kv namespace create X4G_STORE
+wrangler kv namespace create JJ_STORE
 ```
 
 شناسه‌ای که دستور برمی‌گرداند را جای مقدار `id` در `wrangler.toml` بگذارید.
