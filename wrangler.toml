@@ -1,0 +1,10 @@
+name = "x4g-worker"
+main = "workers.js"
+compatibility_date = "2026-08-08"
+compatibility_flags = ["nodejs_compat"]
+
+# Create the namespace first with: npx wrangler kv namespace create X4G_STORE
+# Then replace the placeholder below with its id.
+[[kv_namespaces]]
+binding = "X4G_STORE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
