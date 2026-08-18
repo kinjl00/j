@@ -1,0 +1,24 @@
+# Secrets and sensitive files
+.env
+*.env
+!*.env.example
+
+# Cloudflare
+.wrangler/
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and backups
+*.log
+logs/
+*.bak
+*.backup

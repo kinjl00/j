@@ -102,3 +102,34 @@
 ---
 
 X4G · پشتیبانی: [لینک گروه](https://t.me/x4g_group)
+
+---
+
+## 📦 Cloudflare Worker scaffold (vpn-bot)
+
+در کنار پروژهٔ اصلی Python، اسکلت مستقل Cloudflare Worker برای سناریوی `vpn-bot` افزوده شده است:
+
+- `worker.js` — endpointهای health و webhook با بررسی اختیاری secret؛ **منطق کامل V9 هنوز به‌دلیل نبود سورس آن در این مخزن پیاده‌سازی نشده است.**
+- `wrangler.toml` — binding برای Cloudflare KV؛ پیش از deploy، مقدار placeholder مربوط به KV namespace را جایگزین کنید.
+- `.env.example` — فقط نام و نمونهٔ متغیرها؛ مقادیر واقعی را با Wrangler Secrets تنظیم کنید.
+- `docs/` — [معماری](docs/ARCHITECTURE.md)، [قرارداد API پنل](docs/API.md)، [متغیرها](docs/ENV.md) و [تاریخچه](docs/CHANGELOG.md).
+
+### راه‌اندازی scaffold
+
+```bash
+wrangler kv namespace create KV
+# شناسه خروجی را در wrangler.toml جایگزین کنید
+wrangler secret put BOT_TOKEN
+wrangler secret put TELEGRAM_WEBHOOK_SECRET
+wrangler deploy
+```
+
+برای فعال‌کردن webhook محافظت‌شده:
+
+```bash
+curl -X POST "https://api.telegram.org/bot$BOT_TOKEN/setWebhook" \
+  -d "url=https://YOUR_WORKER_URL.workers.dev/webhook" \
+  -d "secret_token=$TELEGRAM_WEBHOOK_SECRET"
+```
+
+هرگز token، cookie پنل، شماره کارت یا شناسه‌های واقعی را commit نکنید.
